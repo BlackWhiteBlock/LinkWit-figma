@@ -1,0 +1,10 @@
+export { NeuralBackground } from './NeuralBackground';
+export { HeroSection } from './HeroSection';
+export { EvolutionComparison } from './EvolutionComparison';
+export { ProjectGrid } from './ProjectGrid';
+export { PerformanceMetrics } from './PerformanceMetrics';
+export { ContactForm } from './ContactForm';
+export { Footer } from './Footer';
+export { ScrollProgress } from './ScrollProgress';
+export { Navigation } from './Navigation';
+export { ParallaxSection } from './ParallaxSection';
