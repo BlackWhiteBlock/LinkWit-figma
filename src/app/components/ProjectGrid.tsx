@@ -1,42 +1,52 @@
 import { motion, useInView, useMotionValue, useSpring, useTransform } from 'motion/react';
 import { useRef, useState } from 'react';
 import { ExternalLink, Sparkles } from 'lucide-react';
+import { DataAnalyticsDashboard } from './demos/DataAnalyticsDashboard';
+import { DigitalWalletApp } from './demos/DigitalWalletApp';
+import { AIContentPlatform } from './demos/AIContentPlatform';
+import { MobileUIDesign } from './demos/MobileUIDesign';
+import { DataVisualizationDashboard } from './demos/DataVisualizationDashboard';
 
 const projects = [
   {
     title: '智能数据分析平台',
     description: '实时数据可视化与AI驱动的商业洞察',
-    image: 'https://images.unsplash.com/photo-1732203971761-e9d4a6f5e93f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBzb2Z0d2FyZSUyMGRhc2hib2FyZCUyMGludGVyZmFjZXxlbnwxfHx8fDE3NzQzNjA0NDN8MA&ixlib=rb-4.1.0&q=80&w=1080',
+    image: 'https://images.unsplash.com/photo-1759661966728-4a02e3c6ed91?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxkYXRhJTIwYW5hbHl0aWNzJTIwZGFzaGJvYXJkJTIwdmlzdWFsaXphdGlvbnxlbnwxfHx8fDE3NzQ1MzY2NDd8MA&ixlib=rb-4.1.0&q=80&w=1080',
     tags: ['数据分析', 'AI', 'React'],
     span: 'md:col-span-2 md:row-span-2',
+    demo: DataAnalyticsDashboard,
   },
   {
-    title: '移动端UI设计系统',
+    title: '移动端UI设计',
     description: '现代化组件库与设计规范',
-    image: 'https://images.unsplash.com/photo-1767449441925-737379bc2c4d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb2JpbGUlMjBhcHAlMjB1aSUyMGRlc2lnbnxlbnwxfHx8fDE3NzQ0MDE3ODF8MA&ixlib=rb-4.1.0&q=80&w=1080',
+    image: 'https://images.unsplash.com/photo-1759765299418-02dfc7a6ad75?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb2JpbGUlMjBhcHAlMjB1aSUyMGRlc2lnbiUyMHN5c3RlbXxlbnwxfHx8fDE3NzQ1MzY2NDh8MA&ixlib=rb-4.1.0&q=80&w=1080',
     tags: ['移动端', 'UI/UX'],
     span: 'md:col-span-1',
+    demo: MobileUIDesign,
   },
   {
-    title: '电商管理系统',
-    description: '全渠道订单与库存管理解决方案',
-    image: 'https://images.unsplash.com/photo-1577333715735-8fcb0359d906?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxlY29tbWVyY2UlMjB3ZWJzaXRlJTIwbW9ja3VwfGVufDF8fHx8MTc3NDQ0MjM0OXww&ixlib=rb-4.1.0&q=80&w=1080',
-    tags: ['电商', '全栈'],
+    title: '数字钱包系统',
+    description: '安全的加密资产管理与交易解决方案',
+    image: 'https://images.unsplash.com/photo-1660811638653-8df94c6ccd87?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxkaWdpdGFsJTIwd2FsbGV0JTIwY3J5cHRvY3VycmVuY3klMjBhcHB8ZW58MXx8fHwxNzc0NTM2NjQ4fDA&ixlib=rb-4.1.0&q=80&w=1080',
+    tags: ['区块链', 'Fintech'],
     span: 'md:col-span-1',
+    demo: DigitalWalletApp,
   },
   {
     title: 'AI驱动内容平台',
     description: '智能内容生成与分发系统',
-    image: 'https://images.unsplash.com/photo-1757310998437-b2e8a7bd2e97?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhaSUyMHRlY2hub2xvZ3klMjBpbnRlcmZhY2V8ZW58MXx8fHwxNzc0MzY3Mzg4fDA&ixlib=rb-4.1.0&q=80&w=1080',
+    image: 'https://images.unsplash.com/photo-1744900647430-965ccc7a6078?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhaSUyMGFydGlmaWNpYWwlMjBpbnRlbGxpZ2VuY2UlMjBpbnRlcmZhY2V8ZW58MXx8fHwxNzc0NTM2NjQ5fDA&ixlib=rb-4.1.0&q=80&w=1080',
     tags: ['AI', '内容管理'],
     span: 'md:col-span-1',
+    demo: AIContentPlatform,
   },
   {
     title: '数据可视化仪表盘',
     description: '企业级实时监控与报表系统',
-    image: 'https://images.unsplash.com/photo-1759752394755-1241472b589d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxkYXRhJTIwYW5hbHl0aWNzJTIwcGxhdGZvcm18ZW58MXx8fHwxNzc0Mzg3NTA5fDA&ixlib=rb-4.1.0&q=80&w=1080',
+    image: 'https://images.unsplash.com/photo-1758876202980-0a28b744fb24?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxidXNpbmVzcyUyMGRhc2hib2FyZCUyMGNoYXJ0cyUyMGdyYXBoc3xlbnwxfHx8fDE3NzQ1MzY2NDl8MA&ixlib=rb-4.1.0&q=80&w=1080',
     tags: ['数据', '可视化'],
     span: 'md:col-span-2',
+    demo: DataVisualizationDashboard,
   },
 ];
 
@@ -160,33 +170,47 @@ function ProjectCard({ project, index, isInView }: { project: typeof projects[0]
 
       {/* Image */}
       <div className="absolute inset-[2px] rounded-2xl overflow-hidden">
-        <motion.img
-          src={project.image}
-          alt={project.title}
-          className="w-full h-full object-cover"
-          style={{
-            transform: 'translateZ(20px)',
-          }}
-          animate={{
-            scale: isHovered ? 1.15 : 1,
-          }}
-          transition={{ duration: 0.6, ease: 'easeOut' }}
-        />
-        <motion.div 
-          className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent"
-          animate={{
-            opacity: isHovered ? 0.95 : 1,
-          }}
-        />
+        {/* Show demo UI when hovering if available */}
+        {project.demo && isHovered ? (
+          <motion.div
+            className="w-full h-full"
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.4 }}
+          >
+            <project.demo />
+          </motion.div>
+        ) : (
+          <>
+            <motion.img
+              src={project.image}
+              alt={project.title}
+              className="w-full h-full object-cover"
+              style={{
+                transform: 'translateZ(20px)',
+              }}
+              animate={{
+                scale: isHovered ? 1.15 : 1,
+              }}
+              transition={{ duration: 0.6, ease: 'easeOut' }}
+            />
+            <motion.div 
+              className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent"
+              animate={{
+                opacity: isHovered ? 0.95 : 1,
+              }}
+            />
+          </>
+        )}
         
         {/* Scan line effect */}
         <motion.div
           className="absolute inset-0 bg-gradient-to-b from-transparent via-blue-500/30 to-transparent h-full"
           initial={{ y: '-100%' }}
-          animate={isHovered ? { y: '200%' } : { y: '-100%' }}
+          animate={isHovered && !project.demo ? { y: '200%' } : { y: '-100%' }}
           transition={{
             duration: 1.5,
-            repeat: isHovered ? Infinity : 0,
+            repeat: isHovered && !project.demo ? Infinity : 0,
             ease: 'linear',
           }}
         />
